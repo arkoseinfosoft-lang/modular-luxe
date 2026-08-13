@@ -58,9 +58,26 @@ export default function App() {
   const navigate = (id) => {
     isClicking.current = true
     setActive(id)
+
+    if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      setTimeout(() => (isClicking.current = false), 800)
+      return
+    }
+
     const el = document.getElementById(id)
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    setTimeout(() => (isClicking.current = false), 900)
+    if (el) {
+      const header = document.querySelector('header')
+      const headerHeight = header ? header.offsetHeight : 70
+      const elementPosition = el.getBoundingClientRect().top
+      const offsetPosition = elementPosition + window.pageYOffset - headerHeight + 8
+
+      window.scrollTo({
+        top: Math.max(0, offsetPosition),
+        behavior: 'smooth',
+      })
+    }
+    setTimeout(() => (isClicking.current = false), 800)
   }
 
   const openBooking = (packageId) => {
